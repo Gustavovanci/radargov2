@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateGeometry,codes,geoURL} from '../api/geography.js';import {geoPath} from '../public/geovis.js';
+const geometry={type:'Polygon',coordinates:[[[-50,-15],[-49,-15],[-49,-16],[-50,-15]]]};
+test('malha oficial: URL e formato',()=>{const u=new URL(geoURL);assert.equal(u.hostname,'servicodados.ibge.gov.br');assert.equal(u.searchParams.get('intrarregiao'),'UF');assert.equal(u.searchParams.get('formato'),'application/vnd.geo+json')});
+test('aceita 27 UFs sem inventar fronteiras',()=>{const j=validateGeometry({type:'FeatureCollection',features:Object.keys(codes).map(codarea=>({properties:{codarea},geometry}))});assert.equal(j.features.length,27);assert.equal(j.features[0].properties.uf,'RO');assert.throws(()=>validateGeometry({type:'FeatureCollection',features:[]}))});
+test('projeção GeoJSON de polígonos',()=>{assert.match(geoPath(geometry),/^M[\d.,]+L.*Z$/);assert.equal(geoPath({type:'MultiPolygon',coordinates:[geometry.coordinates,geometry.coordinates]}).split('Z').length,3)});

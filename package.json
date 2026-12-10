@@ -1,0 +1,17 @@
+{
+  "name": "radargov-intelligence",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "test": "node --test",
+    "check:live": "node scripts/check-live.mjs",
+    "sync": "node scripts/sync.mjs",
+    "review:sample": "node scripts/review.mjs sample",
+    "review:evaluate": "node scripts/review.mjs evaluate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

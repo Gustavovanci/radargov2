@@ -1,0 +1,2 @@
+import {readIndex,queryIndex} from './index-store.js';
+export default async function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).json({error:'Método não permitido'});try{const k=req.query.kind==='contracts'?'contracts':'opportunities';return res.status(200).json(queryIndex(k,await readIndex(k),req.query));}catch(e){return res.status(500).json({error:'Não foi possível ler o índice local.'});}}
